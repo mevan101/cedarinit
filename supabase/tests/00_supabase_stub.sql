@@ -1,5 +1,5 @@
 -- Minimal stand-ins for Supabase's auth and storage schemas, so the migration and RLS tests run on plain Postgres.
--- Run: createdb cedar_test && psql -d cedar_test -f supabase/tests/00_supabase_stub.sql -f supabase/migrations/0001_volunteer_platform.sql -f supabase/tests/01_rls_test.sql
+-- Run all tests with: bash supabase/tests/run.sh
 create role anon; create role authenticated;
 create schema auth; create schema storage; create schema extensions;
 grant usage on schema extensions to anon, authenticated;

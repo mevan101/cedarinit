@@ -67,6 +67,33 @@ export function Inbox() {
   );
 }
 
+/** People who signed up for email updates. Export to a spreadsheet or an email tool (Resend, Mailchimp, Brevo). */
+export function Subscribers() {
+  const [rows, setRows] = useState<Row[] | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => { if (isLive()) list('subscribers', 'created_at', false).then(setRows, (e) => setErr(e.message)); }, []);
+  if (!isLive()) return offline;
+  const active = (rows ?? []).filter((r) => !r.unsubscribed_at);
+  const exportCsv = () => csvDownload('cedar-email-list.csv', [['Email', 'Language', 'Signed up', 'Where', 'Unsubscribe link'], ...active.map((r) => [r.email as string, r.lang as string, String(r.created_at).slice(0, 10), r.source as string, `${location.origin}/unsubscribe/?t=${r.unsub_token}`])]);
+  return (
+    <Card title={`Email list${rows ? ` (${active.length})` : ''}`} action={rows && <button type="button" className="btn-glass !min-h-[44px]" onClick={exportCsv}>Export to spreadsheet</button>}>
+      <Notice>Every email you send must include the person’s own unsubscribe link (it is in the export). People who unsubscribed are left out of the export.</Notice>
+      {err && <div className="mt-4"><Notice kind="error">{err}</Notice></div>}
+      {rows === null ? <div className="mt-4 h-40 animate-pulse rounded-2xl bg-ink/5" /> : (
+        <ul className="mt-4 divide-y divide-ink/10">
+          {rows.map((r) => (
+            <li key={String(r.id)} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+              <span className="min-w-0 break-all font-semibold text-ink">{String(r.email)}</span>
+              <span className="text-ink-muted">{r.lang === 'bn' ? 'বাংলা' : 'English'} · {fmtDate(String(r.created_at))} · {String(r.source ?? '')}{r.unsubscribed_at ? ' · unsubscribed' : ''}</span>
+            </li>
+          ))}
+          {!rows.length && <li className="py-6 text-ink-muted">No sign-ups yet.</li>}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
 const CATS = ['Notice', 'Handbook', 'Contacts', 'Finance', 'Links', 'Meeting notes'];
 
 /** Notes, contacts, links and handbook pages for the team only. Never shown on the public site. */

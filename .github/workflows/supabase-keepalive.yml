@@ -1,0 +1,22 @@
+name: Keep Supabase awake
+
+# Supabase pauses free projects after about a week with no activity, which takes down sign-in,
+# the team dashboard and every form on the site. One tiny read every three days keeps it awake.
+# The URL and publishable key are public by design (they ship in the site itself).
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one public row
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            'https://jczodfunfnbixlmdhgqr.supabase.co/rest/v1/site_settings?select=key&limit=1' \
+            -H 'apikey: sb_publishable_b_O_xFWCq_InubnEiBLRSg_7d-t96ex')
+          echo "Supabase answered $code"
+          test "$code" = "200"

@@ -1,6 +1,6 @@
 import manifest from './image-manifest.json';
 
-type Entry = { w: number; h: number; sm?: boolean };
+type Entry = { w: number; h: number; sm?: boolean; md?: boolean };
 const images = manifest as Record<string, Entry>;
 
 export type ImageKey = keyof typeof manifest;
@@ -19,5 +19,6 @@ export function img(nameOrPath: string) {
     return { src: '/images/hero/group-banner.webp', width: 1600, height: 900, srcSet: undefined };
   }
   const src = `/images/${key}.webp`;
-  return { src, width: e.w, height: e.h, srcSet: e.sm ? `/images/${key}-sm.webp 720w, ${src} ${e.w}w` : undefined };
+  const set = [e.sm && `/images/${key}-sm.webp 720w`, e.md && `/images/${key}-md.webp 1200w`, `${src} ${e.w}w`].filter(Boolean);
+  return { src, width: e.w, height: e.h, srcSet: set.length > 1 ? set.join(', ') : undefined };
 }

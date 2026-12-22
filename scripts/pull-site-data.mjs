@@ -22,6 +22,7 @@ const queries = {
   posts: 'site_posts?select=kind,slug,title,excerpt,description,body,gallery,cover_url,cover_alt,category,author,published_at,updated_at&order=published_at.desc',
   team: 'site_team?select=name,title,team,badge,bio,photo_url,linkedin,facebook,email,founder,keep_background,sort&order=sort.asc',
   sponsors: 'site_sponsors?select=name,logo_url,url,program,size,sort&order=sort.asc',
+  campaigns: 'site_campaigns?select=slug,title,summary,unit,goal,raised,starts_on,ends_on,link,status,sort,updated_at&status=neq.draft&order=sort.asc',
 };
 
 if (!url || !key) {
@@ -40,5 +41,5 @@ if (!url || !key) {
     }
   }
 }
-for (const [name, empty] of [['settings', '{}'], ['posts', '[]'], ['team', '[]'], ['sponsors', '[]']])
+for (const [name, empty] of [['settings', '{}'], ['posts', '[]'], ['team', '[]'], ['sponsors', '[]'], ['campaigns', '[]']])
   if (!fs.existsSync(path.join(dir, `${name}.json`))) fs.writeFileSync(path.join(dir, `${name}.json`), empty + '\n');

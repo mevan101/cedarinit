@@ -11,6 +11,7 @@ import { reports, money } from '@/lib/finance';
 import { founders, portraitOf } from '@/lib/team';
 import { mlbd } from '@/lib/mlbd';
 import { posts } from '@/lib/posts';
+import Campaigns from '@/components/Campaigns';
 import Intro from '@/components/Intro';
 import { LogoMarquee } from '@/components/LogoWall';
 
@@ -266,6 +267,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <Campaigns heading="Open campaigns" />
       <CTA id="help" />
     </>
   );

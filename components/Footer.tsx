@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Logo from './Logo';
 import Icon from './Icon';
 import SocialLinks from './SocialLinks';
+import NewsletterSignup from './NewsletterSignup';
 import { footerLinks, site } from '@/lib/site';
 import { reports } from '@/lib/finance';
 
@@ -29,9 +30,10 @@ export default function Footer() {
     <footer className="on-dark relative overflow-hidden bg-cedar-950 text-white/80">
       <div className="border-b border-white/10">
         <div className="shell flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
-          <div>
+          <div className="max-w-xl">
             <p className="font-display text-3xl uppercase text-white">Follow the work as it happens</p>
-            <p className="mt-1 text-white/65">Field updates, calls for volunteers and event photos, usually the same day.</p>
+            <p className="mt-1 text-white/65">Field updates and event photos go on social media, usually the same day. Reports and calls for volunteers also come by email.</p>
+            <div className="mt-5"><NewsletterSignup /></div>
           </div>
           <SocialLinks tone="dark" withChat />
         </div>

@@ -6,7 +6,7 @@ import Icon from '../Icon';
 import type { AppStatus, Application, Doc, DocKind, HourEntry, Profile, Role } from '@/lib/platform';
 import { canEdit, canIssue, canManage, isStaff } from '@/lib/platform';
 import Website from './cms/Website';
-import { Activity, Inbox, Internal } from './cms/TeamTools';
+import { Activity, Inbox, Internal, Subscribers } from './cms/TeamTools';
 import { kindLabel, template } from '@/lib/platform/templates';
 import { usePlatform } from './usePlatform';
 import { Badge, Card, DemoBanner, Field, Notice, fmtDate, input } from './ui';
@@ -23,7 +23,7 @@ function csvDownload(name: string, rows: (string | number | null | undefined)[][
 
 export default function StaffApp() {
   const { p, me, tick, refresh } = usePlatform();
-  type Tab = 'applications' | 'volunteers' | 'hours' | 'documents' | 'website' | 'inbox' | 'internal' | 'activity';
+  type Tab = 'applications' | 'volunteers' | 'hours' | 'documents' | 'website' | 'inbox' | 'subscribers' | 'internal' | 'activity';
   const [tab, setTab] = useState<Tab | null>(null);
   const [apps, setApps] = useState<Application[]>([]);
   const [people, setPeople] = useState<Profile[]>([]);
@@ -53,7 +53,7 @@ export default function StaffApp() {
     ...(canManage(me) ? [['applications', `Applications (${apps.filter((a) => a.status === 'new').length} new)`], ['volunteers', `Volunteers (${people.length})`], ['hours', `Hours (${pendingHours.length} to approve)`]] : []),
     ...(canIssue(me) ? [['documents', `Certificates & letters (${docs.length})`]] : []),
     ...(canEdit(me) ? [['website', 'Website']] : []),
-    ...(canManage(me) ? [['inbox', 'Inbox']] : []),
+    ...(canManage(me) ? [['inbox', 'Inbox'], ['subscribers', 'Email list']] : []),
     ['internal', 'Team notes'],
     ...(me.role === 'admin' ? [['activity', 'Activity']] : []),
   ] as [Tab, string][]);
@@ -127,6 +127,7 @@ export default function StaffApp() {
 
       {current === 'website' && <Website isAdmin={me.role === 'admin'} />}
       {current === 'inbox' && <Inbox />}
+      {current === 'subscribers' && <Subscribers />}
       {current === 'internal' && <Internal canWrite={canManage(me)} />}
       {current === 'activity' && <Activity />}
 

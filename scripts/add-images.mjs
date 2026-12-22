@@ -17,6 +17,10 @@ for (const pair of pairs) {
   if (info.width > 800) {
     await sharp(input).rotate().resize({ width: 720 }).webp({ quality: 70, effort: 6 }).toFile(dest.replace(/\.webp$/, '-sm.webp'));
     manifest[key].sm = true;
+    if (info.width > 1300) {
+      await sharp(dest).resize({ width: 1200 }).webp({ quality: 74, effort: 6 }).toFile(dest.replace(/\.webp$/, '-md.webp'));
+      manifest[key].md = true;
+    }
   }
   console.log(key, `${info.width}x${info.height}`, Math.round(info.size / 1024) + 'kB');
 }

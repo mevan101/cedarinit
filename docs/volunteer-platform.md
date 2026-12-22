@@ -70,12 +70,11 @@ address in ten minutes. `public/_headers` sets a strict Content Security Policy 
 The RLS tests run on plain Postgres:
 
 ```bash
-createdb cedar_test
-psql -d cedar_test -f supabase/tests/00_supabase_stub.sql -f supabase/migrations/0001_volunteer_platform.sql
-psql -d cedar_test -f supabase/tests/01_rls_test.sql
-psql -d cedar_test -f supabase/migrations/0002_editor_role.sql -f supabase/migrations/0003_site_editor_internal.sql
-psql -d cedar_test -f supabase/tests/02_site_editor_test.sql
+bash supabase/tests/run.sh
 ```
+
+Migration files are named with the version the live project recorded (`supabase migration list` shows the same
+numbers), so `supabase db push` only applies new ones.
 
 `npm audit` reports advisories in Next.js 14 for its server (image optimiser, server components, rewrites). This site
 is a static export with no Next.js server in production, so they don't apply; upgrade Next.js when convenient.

@@ -20,6 +20,9 @@ const bengali = localFont({
   ],
   variable: '--font-bengali',
   display: 'swap',
+  // Only pages that show Bangla text download these (~90 KB). English pages no longer preload them.
+  preload: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0980-09FE, U+200C-200D, U+25CC' }],
 });
 
 export const metadata: Metadata = {

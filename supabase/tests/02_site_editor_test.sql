@@ -1,6 +1,5 @@
 -- Tests for 0003: editor role, website tables, internal notes, audit log.
--- Run after 01_rls_test.sql (reuses its users): psql -d cedar_test -f supabase/migrations/0002_editor_role.sql
---   -f supabase/migrations/0003_site_editor_internal.sql -f supabase/tests/02_site_editor_test.sql
+-- Run all tests with: bash supabase/tests/run.sh
 \set ON_ERROR_STOP 0
 reset role;
 grant all on all tables in schema public to anon, authenticated;

@@ -5,6 +5,7 @@ import Icon from '@/components/Icon';
 import { PageHero } from '@/components/ui';
 import { giving, site } from '@/lib/site';
 import { reports, money } from '@/lib/finance';
+import Campaigns from '@/components/Campaigns';
 
 export const metadata: Metadata = {
   title: 'Give',
@@ -31,6 +32,8 @@ export default function GivePage() {
           <Link href="#status-title" className="btn-glass">Read our legal status</Link>
         </div>
       </PageHero>
+
+      <Campaigns show="all" heading="What we’re raising for" />
 
       <section className="section bg-white">
         <div className="shell grid gap-12 lg:grid-cols-12">

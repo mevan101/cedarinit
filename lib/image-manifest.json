@@ -2,7 +2,8 @@
   "hero/group-banner": {
     "w": 1600,
     "h": 1000,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "hero/circle-session": {
     "w": 1120,
@@ -21,7 +22,8 @@
   "about/collage": {
     "w": 1600,
     "h": 715,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "about/community-illustration": {
     "w": 1277,
@@ -31,12 +33,14 @@
   "launch/circle-1": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "launch/circle-2": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "launch/press-peokoton": {
     "w": 512,
@@ -164,7 +168,8 @@
   "ushnota/cover": {
     "w": 1600,
     "h": 966,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/distribution-cover": {
     "w": 1280,
@@ -174,27 +179,32 @@
   "ushnota/process": {
     "w": 1600,
     "h": 1131,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-1": {
     "w": 1600,
     "h": 900,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-2": {
     "w": 1600,
     "h": 900,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-3a": {
     "w": 1600,
     "h": 966,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-3b": {
     "w": 1600,
     "h": 941,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-4a": {
     "w": 1280,
@@ -209,27 +219,32 @@
   "ushnota/day-4c": {
     "w": 1600,
     "h": 1205,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-5a": {
     "w": 1600,
     "h": 900,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-5b": {
     "w": 1600,
     "h": 1205,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-5c": {
     "w": 1600,
     "h": 1205,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/day-6": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "ushnota/distribution": {
     "w": 1280,
@@ -254,42 +269,50 @@
   "csedweek/rangpur-1": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "csedweek/rangpur-2": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "csedweek/rangpur-3": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "csedweek/rangpur-4": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "csedweek/rangpur-5": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "news/climate-finance-1": {
     "w": 1600,
     "h": 1066,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "news/climate-finance-2": {
     "w": 1600,
     "h": 1066,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "news/climate-finance-3": {
     "w": 1600,
     "h": 1066,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "news/climate-finance-4": {
     "w": 1170,
@@ -299,7 +322,8 @@
   "news/cica-art-competition": {
     "w": 1600,
     "h": 1066,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "news/cica-youth-council": {
     "w": 1120,
@@ -309,61 +333,73 @@
   "news/climate-training": {
     "w": 1366,
     "h": 768,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/hacktoberfest-dhaka-group": {
     "w": 1600,
     "h": 900,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/tech-for-her-auw": {
     "w": 1600,
     "h": 900,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/hacktoberfest-dinajpur": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/hacktoberfest-dhaka": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/bwai-emk": {
     "w": 1600,
     "h": 1200,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/bwai-diu": {
     "w": 1600,
     "h": 1334,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/build-with-gemma-uiu": {
     "w": 1600,
     "h": 1500,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/bwai-seu": {
     "w": 1600,
     "h": 1500,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/bwai-ruet": {
     "w": 1600,
     "h": 1500,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/bwai-bau": {
     "w": 1600,
     "h": 1333,
-    "sm": true
+    "sm": true,
+    "md": true
   },
   "mlbd/mini-ml-fest-uiu": {
     "w": 1600,
     "h": 1500,
-    "sm": true
+    "sm": true,
+    "md": true
   }
 }

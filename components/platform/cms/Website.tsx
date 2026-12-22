@@ -27,7 +27,7 @@ const pageFields: FieldDef[] = storyFields.filter((f) => !['category', 'gallery'
 );
 
 export default function Website({ isAdmin }: { isAdmin: boolean }) {
-  const [tab, setTab] = useState<'stories' | 'pages' | 'team' | 'sponsors' | 'settings'>('stories');
+  const [tab, setTab] = useState<'stories' | 'pages' | 'campaigns' | 'team' | 'sponsors' | 'settings'>('stories');
   const [fileStories, setFileStories] = useState<Row[]>([]);
   const [teams, setTeams] = useState<LiveTeamGroup[]>([]);
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function Website({ isAdmin }: { isAdmin: boolean }) {
 
   if (!isLive()) return <Notice>The website editor works on the live site, where the dashboard is connected to the database. In this preview it is switched off.</Notice>;
 
-  const tabs = [['stories', 'Stories'], ['pages', 'Pages'], ['team', 'Team'], ['sponsors', 'Sponsors'], ['settings', 'Settings & links']] as const;
+  const tabs = [['stories', 'Stories'], ['pages', 'Pages'], ['campaigns', 'Campaigns'], ['team', 'Team'], ['sponsors', 'Sponsors'], ['settings', 'Settings & links']] as const;
   return (
     <div className="space-y-6">
       <Publish />
@@ -109,6 +109,30 @@ export default function Website({ isAdmin }: { isAdmin: boolean }) {
               <img src={String(r.logo_url)} alt="" className="h-8 w-20 object-contain" />
               <span className="font-semibold text-ink">{String(r.name)}</span><span className="text-ink-muted">· {String(r.program)}</span>
               {!r.visible && <Badge status="hidden" />}
+            </span>
+          )}
+        />
+      )}
+      {tab === 'campaigns' && (
+        <Collection
+          table="site_campaigns" title="Campaigns" order="sort" newLabel="Add a campaign"
+          defaults={{ status: 'draft', unit: 'BDT', goal: 1, raised: 0, sort: 100 }}
+          fields={[
+            { name: 'title', label: 'Title', type: 'text', required: true, wide: true, hint: 'e.g. Winter drive 2026: blankets for Karail' },
+            { name: 'slug', label: 'Short name', type: 'slug', from: 'title', required: true },
+            { name: 'status', label: 'Status', type: 'select', options: [{ value: 'draft', label: 'Draft (hidden)' }, { value: 'active', label: 'Active (shown on Home and Give)' }, { value: 'closed', label: 'Closed (shown on Give as finished)' }] },
+            { name: 'summary', label: 'One or two sentences', type: 'textarea', hint: 'What the goal pays for, in plain words.' },
+            { name: 'unit', label: 'Counted in', type: 'text', required: true, hint: 'BDT for money, or a thing: blankets, students, kits' },
+            { name: 'goal', label: 'Goal', type: 'number', required: true },
+            { name: 'raised', label: 'So far', type: 'number', hint: 'Update this as it changes. The page shows the date you last saved.' },
+            { name: 'ends_on', label: 'Ends on (optional)', type: 'datetime' },
+            { name: 'link', label: 'Link for "How to help with this"', type: 'text', hint: 'e.g. /give/ or /opportunities/relief-volunteer/' },
+            { name: 'sort', label: 'Order', type: 'number' },
+          ]}
+          summary={(r) => (
+            <span>
+              <span className="font-semibold text-ink">{String(r.title)}</span>
+              <span className="ml-2 text-sm text-ink-muted">{String(r.status)} · {Number(r.raised).toLocaleString('en-US')} of {Number(r.goal).toLocaleString('en-US')} {String(r.unit)}</span>
             </span>
           )}
         />
