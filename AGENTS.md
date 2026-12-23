@@ -6,6 +6,10 @@ Read this first. It applies to every agent working here (Claude, Devin, Copilot,
 
 Current status, what is waiting on the owner and what to build next: `docs/STATUS-AND-LAUNCH-PLAN.md`.
 
+Shared preview of the latest build on `claude/laughing-clarke-y3dcy8`: https://claude.ai/artifact/DvBx1wQqYRSwque6mEG4mP
+(a script-free snapshot: pages, images and layout, but no sign-in, forms or dashboard). Claude sessions refresh it after
+pushing, with `scripts/make-preview.py`. Other agents: push to the branch or open a PR and say so; the snapshot is rebuilt from the branch.
+
 - Website for Cedar Initiative, a youth-led volunteer group in Bangladesh. ML Bangladesh (mlbangladesh.org) is its STEM program.
 - Next.js 14 App Router, **static export** (`output: 'export'`, built to `out/`), Tailwind 3.4, TypeScript.
 - Backend: Supabase project `jczodfunfnbixlmdhgqr` (row-level security in `supabase/migrations`, tests in `supabase/tests`).
