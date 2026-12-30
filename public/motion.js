@@ -21,7 +21,7 @@
       var out = function (t) { return 1 - Math.pow(1 - t, 3); };
       var t0 = performance.now();
       // Uneven stagger reads as natural; even steps read as mechanical.
-      var gaps = [0, 45, 100, 135, 195, 240, 290, 330];
+      var gaps = [0, 28, 60, 82, 118, 145, 175, 200];
       tiles.forEach(function (el, i) {
         var r = el.getBoundingClientRect(), w = r.width, h = r.height, side = Math.min(w, h);
         var fig = el.querySelector('figure'), rad = fig ? parseFloat(getComputedStyle(fig).borderTopLeftRadius) || 24 : 24;
@@ -43,7 +43,7 @@
         kf[kf.length - 1].transform = 'none';
         kf[kf.length - 1].filter = 'none';
         kf[kf.length - 1].clipPath = 'inset(0px 0px round ' + rad + 'px)';
-        anims.push(el.animate(kf, { duration: 2250, delay: Math.max(0, 180 + (gaps[i] || i * 45) - (performance.now() - t0)), easing: 'linear', fill: 'both' }));
+        anims.push(el.animate(kf, { duration: 1250, delay: Math.max(0, 80 + (gaps[i] || i * 28) - (performance.now() - t0)), easing: 'linear', fill: 'both' }));
       });
     }
     var skip = function () {

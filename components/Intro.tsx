@@ -1,7 +1,7 @@
 const L = 'M260.25 513.04H479.85L260.25 1009.77Z';
 const R = 'M543.23 446.95V943.63H323.63Z';
 /**
- * Opening sequence on the home page, once per browser tab (coming back to Home, or reloading, goes straight to the page):
+ * Opening sequence on the home page (about 1.5 s), once per browser tab (coming back to Home, or reloading, goes straight to the page):
  * the two Cedar wedges slide past each other and lock and the wordmark writes in, while the hero's own
  * photos start as small dots by the logo, spiral outward as they grow, and land in their places on the page.
  * Any tap, key or scroll skips it (public/motion.js). If storage is blocked it simply doesn't play.
@@ -14,7 +14,7 @@ export default function Intro() {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "try{var d=document.documentElement,s=sessionStorage;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!s.getItem('cedar:intro')){s.setItem('cedar:intro','1');d.classList.add('intro-on');setTimeout(function(){d.classList.remove('intro-on');d.classList.add('intro-end');setTimeout(function(){d.classList.remove('intro-end')},1100)},2550)}}catch(e){}",
+            "try{var d=document.documentElement,s=sessionStorage;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!s.getItem('cedar:intro')){s.setItem('cedar:intro','1');d.classList.add('intro-on');setTimeout(function(){d.classList.remove('intro-on');d.classList.add('intro-end');setTimeout(function(){d.classList.remove('intro-end')},800)},1450)}}catch(e){}",
         }}
       />
     <div className="intro" aria-hidden="true">
