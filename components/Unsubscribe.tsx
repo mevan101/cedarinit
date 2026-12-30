@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { supabaseLazy } from '@/lib/supabase-lazy';
+import { restRpc } from '@/lib/rest';
 import { site } from '@/lib/site';
 
 /** One-click unsubscribe from the link in every Cedar email (`/unsubscribe/?t=<token>`). No account needed. */
@@ -11,9 +11,8 @@ export default function Unsubscribe() {
   useEffect(() => {
     const t = new URLSearchParams(location.search).get('t') ?? '';
     if (!/^[0-9a-f-]{36}$/i.test(t)) return setState('invalid');
-    supabaseLazy()
-      .then((sb) => (sb ? sb.rpc('unsubscribe', { token: t }) : Promise.reject(new Error('offline'))))
-      .then(({ data, error }) => setState(error ? 'error' : data ? 'done' : 'invalid'), () => setState('error'));
+    restRpc<boolean>('unsubscribe', { token: t })
+      .then((ok) => setState(ok ? 'done' : 'invalid'), () => setState('error'));
   }, []);
   const p = 't-lead';
   if (state === 'working') return <p className={p} role="status">Removing you from the list…</p>;

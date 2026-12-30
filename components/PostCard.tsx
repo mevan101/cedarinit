@@ -8,7 +8,7 @@ export default function PostCard({ post, featured = false, headingLevel = 'h3' }
   return (
     <article className={`group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_20px_40px_-24px_rgb(var(--cedar-950)/0.25)] transition duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(var(--cedar-950)/0.4)] ${featured ? 'lg:flex-row' : ''}`}>
       <div className={`relative overflow-hidden bg-paper-deep ${featured ? 'aspect-[16/10] lg:aspect-auto lg:w-3/5' : 'aspect-[16/10]'}`}>
-        <Img name={post.cover} alt="" sizes={featured ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'} className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]" />
+        <Img name={post.cover} alt="" sizes={featured ? '(min-width: 1024px) 60vw, 66vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 66vw'} className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]" />
         <span className="chip glass absolute left-4 top-4 !border-white/60 !bg-white/70">{post.category}</span>
       </div>
       <div className={`flex flex-1 flex-col gap-3 p-6 sm:p-7 ${featured ? 'lg:justify-center lg:p-12' : ''}`}>

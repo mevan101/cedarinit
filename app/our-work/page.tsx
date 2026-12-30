@@ -36,7 +36,7 @@ export default function WorkPage() {
                   {p.ext ? (
                     <Img name={p.ext.src} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-1000 group-hover:scale-105" />
                   ) : (
-                    <Img name={p.cover!} alt="" sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition duration-1000 group-hover:scale-105" />
+                    <Img name={p.cover!} alt="" sizes="(min-width: 1024px) 50vw, 66vw" className="absolute inset-0 h-full w-full object-cover transition duration-1000 group-hover:scale-105" />
                   )}
                 </div>
                 <div className="flex flex-col justify-center gap-5 p-8 sm:p-12 lg:p-16">

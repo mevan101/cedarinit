@@ -169,6 +169,12 @@
     from { opacity: 0; transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale)); }
     to { opacity: 1; transform: none; }
   }
+  /* The first paragraph on a page is usually what people read first: it moves in but is never invisible. */
+  .hero-lead.reveal.is-visible { animation-name: field-reveal-soft; }
+  @keyframes field-reveal-soft {
+    from { opacity: 0.4; transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale)); }
+    to { opacity: 1; transform: none; }
+  }
   .no-js .reveal { opacity: 1; transform: none; filter: none; clip-path: none; }
 
   /* Headline words rise from a mask */

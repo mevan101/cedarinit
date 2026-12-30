@@ -102,7 +102,7 @@ export default function Home() {
             ))}
           </ul>
           <figure className="orbit-group">
-            <Img name="hero/group-banner" alt="Cedar Initiative volunteers with the Cedar banner on launch day" sizes="100vw" className="h-full w-full object-cover" />
+            <Img name="hero/group-banner" alt="Cedar Initiative volunteers with the Cedar banner on launch day" sizes="(min-width: 1024px) 100vw, 66vw" className="h-full w-full object-cover" />
             <figcaption className="orbit-group-caption">
               <span className="block font-display text-[clamp(1.75rem,3.4vw,3rem)] uppercase leading-none">Every one of us is a volunteer</span>
               <span className="mt-2 block text-sm text-white/80">Launch day, Dhaka · September 2025</span>
@@ -135,9 +135,9 @@ export default function Home() {
                 <article className="group relative grid overflow-hidden rounded-5xl border border-ink/10 bg-paper lg:grid-cols-2">
                   <figure className="relative overflow-hidden bg-paper-deep lg:order-2">
                     {'ext' in w ? (
-                      <Img name={w.ext.src} alt={w.ext.alt} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] h-full w-full object-cover transition duration-1000 group-hover:scale-[1.04]" />
+                      <Img name={w.ext.src} alt={w.ext.alt} sizes="(min-width: 1024px) 45vw, 66vw" className="aspect-[4/3] h-full w-full object-cover transition duration-1000 group-hover:scale-[1.04]" />
                     ) : (
-                      <Img name={w.image} alt={w.alt} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] h-full w-full object-cover transition duration-1000 group-hover:scale-[1.04]" />
+                      <Img name={w.image} alt={w.alt} sizes="(min-width: 1024px) 45vw, 66vw" className="aspect-[4/3] h-full w-full object-cover transition duration-1000 group-hover:scale-[1.04]" />
                     )}
                     <figcaption className="absolute bottom-3 left-3 rounded-full bg-ink/70 px-3 py-1 text-xs text-white backdrop-blur-sm">{w.caption}</figcaption>
                   </figure>

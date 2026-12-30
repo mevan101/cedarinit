@@ -75,7 +75,7 @@ export function PageHero({ eyebrow, title, lead, image, imageAlt, caption, child
           <figure className="mt-12 sm:mt-16">
             <div className="overflow-hidden rounded-4xl bg-paper-deep">
               <div className="aspect-[4/3] overflow-hidden sm:aspect-[21/9]">
-                <Img name={image} alt={imageAlt ?? ''} priority sizes="100vw" className="focus-in h-full w-full object-cover" />
+                <Img name={image} alt={imageAlt ?? ''} priority sizes="(min-width: 1024px) 100vw, 66vw" className="focus-in h-full w-full object-cover" />
               </div>
             </div>
             {caption && <figcaption className="figcap">{caption}</figcaption>}

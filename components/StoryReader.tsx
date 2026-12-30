@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { supabaseLazy } from '@/lib/supabase-lazy';
+import { restGet } from '@/lib/rest';
 import { fromLive, type LivePost } from '@/lib/post-live';
 import { formatDate, type Post } from '@/lib/post-types';
 
@@ -11,10 +11,11 @@ export default function StoryReader() {
   useEffect(() => {
     const slug = new URLSearchParams(location.search).get('s') ?? '';
     if (!/^[a-z0-9-]{2,92}$/.test(slug)) return setPost(null);
-    supabaseLazy().then(async (sb) => (sb ? (await sb.from('site_posts').select('*').eq('slug', slug).maybeSingle()).data : null)).then((data) => {
-      setPost(data ? fromLive(data as LivePost) : null);
+    restGet<LivePost[]>(`site_posts?select=*&slug=eq.${slug}&limit=1`).then((rows) => {
+      const data = rows?.[0];
+      setPost(data ? fromLive(data) : null);
       if (data) document.title = `${data.title} · Cedar Initiative`;
-    }, () => setPost(null));
+    });
   }, []);
 
   if (post === undefined) return <div className="shell max-w-3xl pb-24 pt-40"><div className="h-10 w-2/3 animate-pulse rounded-xl bg-ink/10" /><div className="mt-8 h-64 animate-pulse rounded-3xl bg-ink/5" /></div>;

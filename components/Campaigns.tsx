@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import snapshot from '@/content/live/campaigns.json';
-import { supabaseLazy } from '@/lib/supabase-lazy';
+import { restGet, whenIdle } from '@/lib/rest';
 
 export type Campaign = {
   slug: string; title: string; summary?: string | null; unit: string; goal: number; raised: number;
@@ -23,11 +23,10 @@ const day = (iso: string) => new Date(iso.length === 10 ? `${iso}T00:00:00Z` : i
  */
 export default function Campaigns({ show = 'active', heading = 'Open campaigns' }: { show?: 'active' | 'all'; heading?: string }) {
   const [list, setList] = useState<Campaign[]>(snapshot as Campaign[]);
-  useEffect(() => {
-    supabaseLazy()
-      .then((sb) => sb?.from('site_campaigns').select('*').neq('status', 'draft').order('sort'))
-      .then((r) => { if (r?.data) setList(r.data as Campaign[]); }, () => {});
-  }, []);
+  useEffect(() => whenIdle(() => {
+    restGet<Campaign[]>('site_campaigns?select=slug,title,summary,unit,goal,raised,starts_on,ends_on,link,status,sort,updated_at&status=neq.draft&order=sort.asc')
+      .then((rows) => { if (rows) setList(rows); });
+  }), []);
   const shown = list.filter((c) => show === 'all' || c.status === 'active');
   if (!shown.length) return null;
 

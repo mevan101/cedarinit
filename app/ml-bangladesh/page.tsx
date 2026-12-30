@@ -55,7 +55,7 @@ export default function Page() {
           </div>
           <figure className="hero-photo-wrap">
             <div className="overflow-hidden rounded-4xl bg-paper-deep">
-              <Img name={m.hero.src} alt={m.hero.alt} priority sizes="(min-width: 1024px) 50vw, 100vw" className="hero-photo focus-in aspect-[4/3] w-full object-cover" />
+              <Img name={m.hero.src} alt={m.hero.alt} priority sizes="(min-width: 1024px) 50vw, 66vw" className="hero-photo focus-in aspect-[4/3] w-full object-cover" />
             </div>
             <figcaption className="figcap">{m.hero.caption}</figcaption>
           </figure>
@@ -149,7 +149,7 @@ export default function Page() {
               <Reveal as="li" key={g.src}>
                 <figure>
                   <div className="overflow-hidden rounded-3xl bg-paper-deep">
-                    <Img name={g.src} alt={g.alt} sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full" />
+                    <Img name={g.src} alt={g.alt} sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 66vw" className="h-auto w-full" />
                   </div>
                   <figcaption className="figcap">{g.caption}</figcaption>
                 </figure>

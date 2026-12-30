@@ -32,7 +32,7 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
               <Reveal key={i} className={b.wide ? 'shell-wide' : 'shell'}>
                 <figure>
                   <div className="overflow-hidden rounded-4xl bg-paper-deep">
-                    <Img name={b.image} alt={b.alt ?? ''} sizes="100vw" className="w-full object-cover" />
+                    <Img name={b.image} alt={b.alt ?? ''} sizes="(min-width: 1024px) 100vw, 66vw" className="w-full object-cover" />
                   </div>
                   {b.caption && <figcaption className="figcap">{b.caption}</figcaption>}
                 </figure>

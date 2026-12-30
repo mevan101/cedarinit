@@ -22,7 +22,8 @@ const bengali = localFont({
   display: 'swap',
   // Only pages that show Bangla text download these (~90 KB). English pages no longer preload them.
   preload: false,
-  declarations: [{ prop: 'unicode-range', value: 'U+0980-09FE, U+200C-200D, U+25CC' }],
+  // ৳ (U+09F3) is left out: the phone's own fonts draw it, so prices don't pull in the whole Bangla font.
+  declarations: [{ prop: 'unicode-range', value: 'U+0980-09F2, U+09F4-09FE, U+200C-200D, U+25CC' }],
 });
 
 export const metadata: Metadata = {

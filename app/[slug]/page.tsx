@@ -141,7 +141,7 @@ function PostView({ slug }: { slug: string }) {
       </header>
       <div className="shell max-w-5xl">
         <Reveal variant="mask" className="overflow-hidden rounded-4xl bg-paper-deep">
-          <Img name={post.cover} alt={post.coverAlt} priority sizes="(min-width: 1024px) 64rem, 100vw" className="max-h-[70vh] w-full object-cover short:max-h-[60vh]" />
+          <Img name={post.cover} alt={post.coverAlt} priority sizes="(min-width: 1024px) 64rem, 66vw" className="max-h-[70vh] w-full object-cover short:max-h-[60vh]" />
         </Reveal>
       </div>
       <div className="shell grid max-w-5xl gap-12 py-16 lg:grid-cols-[1fr_12rem]">

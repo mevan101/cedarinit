@@ -9,8 +9,12 @@ type Props = {
   priority?: boolean;
 };
 
-/** Responsive <img> for the pre-optimised WebP library in /public/images. */
-export default function Img({ name, alt, className = '', sizes = '(min-width: 1024px) 50vw, 100vw', priority, style }: Props) {
+/**
+ * Responsive <img> for the pre-optimised WebP library in /public/images.
+ * Phone `sizes` use 66vw rather than 100vw on purpose: phones then pick the 720px file (about 2x their screen width),
+ * which looks the same but is roughly half the download of the 1200px one.
+ */
+export default function Img({ name, alt, className = '', sizes = '(min-width: 1024px) 50vw, 66vw', priority, style }: Props) {
   const i = img(name);
   return (
     // eslint-disable-next-line @next/next/no-img-element

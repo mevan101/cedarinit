@@ -56,7 +56,7 @@ The goal is a site that feels calm, trustworthy and quick: a youth-led nonprofit
 - Animate `transform`, `opacity`, and when needed `clip-path` and small `filter`. Do not animate width, height, top, margin or padding.
 - Never `transition: all` (or Tailwind `transition-all`); list the properties.
 - Gate hover effects with `@media (hover: hover) and (pointer: fine)`.
-- Public pages load heavy libraries on demand: use `lib/supabase-lazy.ts`, not `lib/supabase-client.ts`, outside the dashboard.
+- Public pages load heavy libraries on demand: use `lib/rest.ts` (plain fetch, no library) for public reads and inserts; `lib/supabase-client.ts` only for signed-in pages.
 
 **Interface details**
 - Hit targets at least 44px. Every control has a visible focus style (the global `:focus-visible` ring) and an accessible name.

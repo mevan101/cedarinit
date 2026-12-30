@@ -4,15 +4,14 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import fileData from '@/content/settings/announcement.json';
 import { liveSettings, type LiveAnnouncement } from '@/lib/live';
-import { supabaseLazy } from '@/lib/supabase-lazy';
+import { restGet, whenIdle } from '@/lib/rest';
 
 /** Site-wide notice, edited in the staff dashboard (Website → Settings). Changes show without a rebuild. */
 export default function AnnouncementBar() {
   const [a, setA] = useState<LiveAnnouncement>(liveSettings.announcement ?? (fileData as LiveAnnouncement));
-  useEffect(() => {
-    supabaseLazy().then((sb) => sb?.from('site_settings').select('value').eq('key', 'announcement').maybeSingle())
-      .then((r) => { if (r?.data?.value) setA(r.data.value as LiveAnnouncement); }, () => {});
-  }, []);
+  useEffect(() => whenIdle(() => {
+    restGet<{ value: LiveAnnouncement }[]>('site_settings?select=value&key=eq.announcement').then((rows) => { if (rows?.[0]?.value) setA(rows[0].value); });
+  }), []);
   if (!a.enabled || !a.text) return null;
   const external = a.link && /^https?:/.test(a.link);
   return (

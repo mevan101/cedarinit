@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import { supabaseLazy } from '@/lib/supabase-lazy';
+import { hasBackend, restInsert } from '@/lib/rest';
 import { site } from '@/lib/site';
 
 const CONSENT = 'Send me Cedar Initiative email updates. I can unsubscribe at any time.';
@@ -30,21 +30,20 @@ export default function NewsletterSignup({ tone = 'dark', source = 'footer' }: {
     }
     setState('sending');
     try {
-      const sb = await supabaseLazy();
-      if (!sb) {
+      if (!hasBackend) {
         location.href = `mailto:${site.email}?subject=${encodeURIComponent('Add me to Cedar updates')}&body=${encodeURIComponent(email)}`;
         setState('idle');
         return;
       }
-      const { error } = await sb.from('subscribers').insert({
+      const res = await restInsert('subscribers', {
         email,
         lang: fd.get('lang') === 'bn' ? 'bn' : 'en',
         source: source.slice(0, 120),
         consent_text: CONSENT,
       });
-      if (error) {
-        if (error.code === '23505') return setState('already');
-        throw new Error(error.message);
+      if (!res.ok) {
+        if (res.code === '23505') return setState('already');
+        throw new Error(res.message);
       }
       setState('done');
       form.reset();
@@ -75,7 +74,9 @@ export default function NewsletterSignup({ tone = 'dark', source = 'footer' }: {
           className={`min-h-[48px] flex-1 rounded-full border px-5 text-base outline-none transition-[border-color] ${field}`}
         />
         <label htmlFor={`${id}-lang`} className="sr-only">Language</label>
-        <select id={`${id}-lang`} name="lang" defaultValue="en" className={`min-h-[48px] rounded-full border px-4 text-sm ${field} ${dark ? '[&>option]:text-ink' : ''}`}>
+        <select id={`${id}-lang`} name="lang" defaultValue="en" className={`min-h-[48px] rounded-full border px-4 text-sm ${field} ${dark ? '[&>option]:text-ink' : ''}`}
+          // Without the Bangla web font: one word in a menu doesn't need a 45 KB download.
+          style={{ fontFamily: 'var(--font-sans), system-ui, sans-serif' }}>
           <option value="en">English</option>
           <option value="bn" lang="bn">বাংলা</option>
         </select>
